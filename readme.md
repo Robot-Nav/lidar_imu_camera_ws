@@ -18,7 +18,8 @@
 同时覆盖 **D435i 内置 IMU 内参标定** 与 **内置相机–IMU 外参 / 时间偏移联合优化**（基于 VINS-Mono），以及 **LiDAR–Camera 外参标定**（FAST-Calib / direct_visual_lidar_calibration），形成 LiDAR、Camera、IMU 三类传感器标定的完整闭环。
 例如：
 
-**手持支架**：<img width="400" height="500" alt="微信图片_20261210115915_22_13" src="https://github.com/user-attachments/assets/3b643508-f990-454a-8829-0c42c880408f" />
+**手持支架**：<img width="400" height="500" alt="736505692-3b643508-f990-454a-8829-0c42c880408f" src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" /><img width="400" height="500" alt="cfcfa1d999ef9397bf06ffa23b14fcfb" src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" />
+
 
 
 
