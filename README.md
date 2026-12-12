@@ -25,6 +25,15 @@
 
 [更多硬件资料和 MID360 视场角可视化](./hardware/README.md)。
 
+### MID360 与 D435i 配套打印支架外参
+
+以下两组外参来自 MID360 与 D435i 安装在[配套 3D 打印支架](./hardware/README.md#3d-打印件)上的标定。坐标方向为 MID360 雷达坐标系到 D435i RGB 光学坐标系，平移单位为米。FAST-LIVO2 使用 YAML 中的 `Rcl` 和 `Pcl`，满足 `p_camera = Rcl * p_lidar + Pcl`。JSON 使用平移向量和按 `[qx, qy, qz, qw]` 排列的四元数。
+
+| 标定版本 | FAST-LIVO2 YAML | 外参 JSON |
+| --- | --- | --- |
+| 2026-12-12 实机复核 | [新版 YAML](./hardware/calibration/mid360-d435i/current/mid360_to_d435i_rgb.yaml) | [新版外参](./hardware/calibration/mid360-d435i/current/extrinsics.json) |
+| 历史标定 | [旧版 YAML](./hardware/calibration/mid360-d435i/historical/mid360_to_d435i_rgb.yaml) | [旧版外参](./hardware/calibration/mid360-d435i/historical/extrinsics.json) |
+
 ## 标定指南
 
 | 方案 | LiDAR | IMU | 标定指南 |

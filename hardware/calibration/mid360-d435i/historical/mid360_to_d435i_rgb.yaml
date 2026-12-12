@@ -1,0 +1,8 @@
+# 历史 MID360 → D435i RGB 光学坐标系外参
+# 来源：src/odometry/FAST-LIVO2/config/mid360.yaml 中的 direct_visual_lidar_calibration 结果
+# p_camera = Rcl * p_lidar + Pcl；Rcl 按行展开，Pcl 单位为米。
+extrin_calib:
+  Rcl: [0.009735, 0.483735, 0.875160,
+       -0.999950, 0.002563, 0.009706,
+        0.002452, -0.875211, 0.483736]
+  Pcl: [0.035936, 0.004955, -0.009093]
