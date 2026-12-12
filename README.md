@@ -17,7 +17,13 @@
 
 同时覆盖 **D435i 内置 IMU 内参标定** 与 **内置相机–IMU 外参 / 时间偏移联合优化**（基于 VINS-Mono），以及 **LiDAR–Camera 外参标定**（FAST-Calib / direct_visual_lidar_calibration），形成 LiDAR、Camera、IMU 三类传感器标定的完整闭环。
 
-[查看手持支架、CAD 文件和 MID360 视场角可视化](./hardware/README.md)。
+## 手持支架
+
+| [手持支架版本 1（STL）](./hardware/手持支架版本1.STL) | [手持支架版本 2（SolidWorks）](./hardware/手持支架版本2.SLDPRT) |
+| :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" alt="手持支架版本 1 实物" width="300" /> | <img src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" alt="手持支架版本 2 实物（带侧置电池托架）" width="300" /> |
+
+[更多硬件资料和 MID360 视场角可视化](./hardware/README.md)。
 
 ## 标定指南
 
