@@ -1,0 +1,67 @@
+# Camera intrinsics  
+  # mid360
+  # fx: 843.501050605967
+  # fy: 845.199690011973
+  # cx: 321.017429415352
+  # cy: 239.294896816737
+  # k1: -0.465219389887045
+  # k2: 0.237050091701749
+  # p1: 0.00521922785740506
+  # p2: 0.000418186016514835
+
+  # avia
+  # fx: 1215.31801774424
+  # fy: 1214.72961288138
+  # cx: 1047.86571859677
+  # cy: 745.068353101898
+  # k1: -0.33574781188503
+  # k2: 0.10996870793601
+  # p1: 0.000157303079833973
+  # p2: 0.000544930726278493
+
+  # ouster
+  # fx: 1466.16500795563
+  # fy: 1465.32657394431
+  # cx: 1214.39964380518
+  # cy: 1010.97681425650
+  # k1: -0.0458344972140773
+  # k2: 0.0896961240772692
+  # p1: -0.000731746350601389
+  # p2: -0.000201478932371979
+
+  # multi-scene (D435i RGB 1280x720, 来自 bag 内 camera_info)
+  fx: 906.68585205
+  fy: 906.86602783
+  cx: 652.74237061
+  cy: 361.30883789
+  k1: 0.0
+  k2: 0.0
+  p1: 0.0
+  p2: 0.0
+
+# Calibration target parameters
+# NOTE: 实测靶标为模型 1/2 尺寸 —— 标记实际 0.10m（图中 77px @ 1.18m 验证），
+#       间距/圆孔按 0.5 等比缩放
+  marker_size: 0.10 # ArUco marker size (our test data uses 0.16m; adjust to match your marker size)
+  delta_width_qr_center: 0.275 # Half the distance between the centers of two markers in the horizontal direction 
+  delta_height_qr_center: 0.175 # Half the distance between the centers of two markers in the vertical direction
+  delta_width_circles: 0.25 # Distance between the centers of two circles in the horizontal direction
+  delta_height_circles: 0.2 # Distance between the centers of two circles in the vertical direction
+  circle_radius: 0.06 # Radius of the circle 
+
+# Distance filter (RS16: x=forward, y=right, z=up)
+# NOTE: 录完新包后根据实际靶标位置微调
+  x_min: 1.0
+  x_max: 3.0
+  y_min: -1.0
+  y_max: 1.0
+  z_min: -0.8
+  z_max: 0.8
+
+# Input
+  lidar_topic: "/rslidar_points"
+  bag_path: "/home/zjs/lidar_imu_camera_ws/bags/rs16_d435i/scene1.bag"
+  image_path: "$(find fast_calib)/calib_data/scene1.jpg"
+
+# Output
+  output_path: "$(find fast_calib)/output"

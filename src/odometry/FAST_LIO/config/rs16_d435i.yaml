@@ -1,0 +1,48 @@
+# FAST-LIO2 配置：RS16 + D435i 内置 IMU
+# 外参来源（2026-08-03 链式推导，与 FAST-LIVO2 rs16_d435i.yaml 一致）：
+#   T_lidar->imu = T_cam->imu * T_lidar->cam
+#   1) LiDAR->Camera（机械安装，results/lidar-camera/机械安装外参.txt）：
+#        R_lc = [0,-1,0; 0,0,-1; 1,0,0],  t_lc = (-0.011, -0.0565, -0.081)
+#   2) Camera->IMU（Intel 出厂 Color->Gyro，pyrealsense2 实测）：
+#        IMU 在 optical 系 = (-0.0203, +0.0051, +0.0113)
+#        => t_imu_cam = (+0.0203, -0.0051, -0.0113)，R_imu_cam ≈ I（平行安装）
+#   合成结果（p_imu = R * p_lidar + t）：
+#        R_lidar->imu = [0,-1,0; 0,0,-1; 1,0,0]
+#        t_lidar->imu（雷达原点在 IMU 系）= (0.0093, -0.0616, -0.0923)
+#        IMU 在雷达系 ≈ (0.092, 0.009, -0.062) m
+common:
+    lid_topic: "/rslidar_points"
+    imu_topic: "/camera/imu"        # D435i 内置 IMU（roslaunch d435i_vins_calib d435i_rgb_imu.launch 发布）
+    global_frame: "map"
+    time_sync_en: false
+    time_offset_lidar_to_imu: -0.101329  # LI-Init 标定 "Time Lag IMU to LiDAR"（-101.3ms，原值沿用；接近 RS16 10Hz 整帧周期，若建图变差可回退 0）
+
+preprocess:
+    lidar_type: 2              # 标准旋转式 PointCloud2 分支
+    scan_line: 16
+    scan_rate: 10              # RS16 实物转速 10 Hz
+    timestamp_unit: 0          # FAST_LIO 已将 RoboSense XYZIRT 的 timestamp 归一化成相对秒
+    blind: 1.0
+
+mapping:
+    acc_cov: 0.1
+    gyr_cov: 0.1
+    b_acc_cov: 0.0001
+    b_gyr_cov: 0.0001
+    fov_degree: 180
+    det_range: 100.0
+    extrinsic_est_en: false    # 已有推导外参，关闭在线估计
+    extrinsic_T: [0.0093, -0.0616, -0.0923]
+    extrinsic_R: [0.0, -1.0, 0.0,
+                  0.0, 0.0, -1.0,
+                  1.0, 0.0, 0.0]
+
+publish:
+    path_en: true
+    scan_publish_en: true
+    dense_publish_en: true
+    scan_bodyframe_pub_en: true
+
+pcd_save:
+    pcd_save_en: false
+    interval: -1

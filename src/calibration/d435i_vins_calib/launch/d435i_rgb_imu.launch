@@ -1,0 +1,31 @@
+<launch>
+  <include file="$(find realsense2_camera)/launch/rs_camera.launch">
+
+    <!-- 不使用深度与红外，降低USB负载 -->
+    <arg name="enable_depth"  value="false"/>
+    <arg name="enable_infra1" value="false"/>
+    <arg name="enable_infra2" value="false"/>
+
+    <!-- 固定RGB配置 -->
+    <arg name="enable_color" value="true"/>
+    <arg name="color_width"  value="640"/>
+    <arg name="color_height" value="480"/>
+    <arg name="color_fps"    value="30"/>
+
+    <!-- D435i内置IMU -->
+    <arg name="enable_gyro"  value="true"/>
+    <arg name="gyro_fps"     value="200"/>
+    <arg name="enable_accel" value="true"/>
+    <arg name="accel_fps"    value="63"/>
+
+    <!-- 合并为/camera/imu -->
+    <arg name="unite_imu_method" value="linear_interpolation"/>
+
+    <!-- 发布出厂TF -->
+    <arg name="publish_tf" value="true"/>
+
+    <!-- USB初始化异常时可临时改true -->
+    <arg name="initial_reset" value="false"/>
+
+  </include>
+</launch>

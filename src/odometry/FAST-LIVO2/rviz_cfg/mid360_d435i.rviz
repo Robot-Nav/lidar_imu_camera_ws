@@ -1,0 +1,145 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Preferences:
+  PromptSaveOnExit: false
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: 水平参考
+      Enabled: true
+      Alpha: 0.18
+      Cell Size: 0.5
+      Color: 112; 125; 142
+      Plane: XY
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+    - Class: rviz/PointCloud2
+      Name: 雷达全视场（反射强度）
+      Enabled: true
+      Alpha: 0.75
+      Topic: /Laser_map
+      Position Transformer: XYZ
+      Color Transformer: Intensity
+      Channel Name: intensity
+      Autocompute Intensity Bounds: false
+      Min Intensity: 0
+      Max Intensity: 65
+      Use rainbow: false
+      Min Color: 115; 153; 188
+      Max Color: 215; 234; 248
+      Style: Points
+      Size (Pixels): 1
+      Decay Time: 0.8
+      Queue Size: 4
+      Selectable: true
+      Use Fixed Frame: true
+    - Class: rviz/PointCloud2
+      Name: RGB 点云（最近 20 秒）
+      Enabled: true
+      Alpha: 1
+      Topic: /cloud_registered
+      Position Transformer: XYZ
+      Color Transformer: RGB8
+      Style: Points
+      Size (Pixels): 1
+      Decay Time: 20
+      Queue Size: 4
+      Selectable: true
+      Use Fixed Frame: true
+    - Class: rviz/Path
+      Name: 定位轨迹
+      Enabled: true
+      Topic: /path
+      Color: 45; 222; 235
+      Line Style: Billboards
+      Line Width: 0.015
+      Pose Style: None
+    - Class: rviz/Axes
+      Name: 地图坐标轴（重力对齐）
+      Enabled: true
+      Reference Frame: <Fixed Frame>
+      Length: 0.45
+      Radius: 0.02
+    - Class: rviz/Axes
+      Name: 内置 IMU 坐标轴
+      Enabled: false
+      Reference Frame: aft_mapped
+      Length: 0.35
+      Radius: 0.015
+    - Class: rviz/Image
+      Name: D435i 跟踪点投影
+      Enabled: true
+      Image Topic: /rgb_img
+      Queue Size: 2
+      Transport Hint: raw
+  Enabled: true
+  Global Options:
+    Background Color: 27; 34; 44
+    Fixed Frame: camera_init
+    Frame Rate: 30
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+    - Class: rviz/Measure
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Name: Current View
+      Target Frame: <Fixed Frame>
+      Distance: 8.5
+      Focal Point:
+        X: -0.2
+        Y: 0.3
+        Z: 0.85
+      Pitch: 0.47
+      Yaw: 2.32
+    Saved:
+      - Class: rviz/Orbit
+        Name: 恢复全景斜视
+        Target Frame: <Fixed Frame>
+        Distance: 8.5
+        Focal Point:
+          X: -0.2
+          Y: 0.3
+          Z: 0.85
+        Pitch: 0.47
+        Yaw: 2.32
+      - Class: rviz/Orbit
+        Name: 近距斜视
+        Target Frame: <Fixed Frame>
+        Distance: 5.7
+        Focal Point:
+          X: 0.25
+          Y: -1.05
+          Z: 0.7
+        Pitch: 0.58
+        Yaw: 2.32
+      - Class: rviz/Orbit
+        Name: 俯视总览
+        Target Frame: <Fixed Frame>
+        Distance: 9.5
+        Focal Point:
+          X: 0.15
+          Y: 0.3
+          Z: 0
+        Pitch: 1.45
+        Yaw: 1.57
+Window Geometry:
+  Displays:
+    collapsed: false
+  Views:
+    collapsed: false
+  D435i 跟踪点投影:
+    collapsed: false
+  Hide Left Dock: false
+  Hide Right Dock: false
+  Width: 1680
+  Height: 930
+  X: 100
+  Y: 70

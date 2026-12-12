@@ -1,0 +1,29 @@
+<launch>
+  <arg name="start_livox" default="false" />
+  <arg name="rviz" default="true" />
+  <arg name="save_pcd" default="false" />
+
+  <include if="$(arg start_livox)" file="$(find livox_ros_driver2)/launch_ROS1/msg_MID360.launch" />
+
+  <include file="$(find fast_lio)/launch/mapping_mid360.launch">
+    <arg name="rviz" value="false" />
+  </include>
+
+  <param name="common/imu_topic" value="/livox/imu" />
+  <param name="common/global_frame" value="map" />
+  <param name="common/time_offset_lidar_to_imu" type="double" value="0.0" />
+  <param name="mapping/gravity_align_en" type="bool" value="true" />
+  <!-- Convert points from the MID360 LiDAR frame into its internal IMU frame. -->
+  <rosparam param="mapping/extrinsic_R">[1, 0, 0, 0, 1, 0, 0, 0, 1]</rosparam>
+  <rosparam param="mapping/extrinsic_T">[-0.011, -0.02329, 0.04412]</rosparam>
+  <param name="publish/path_en" type="bool" value="true" />
+  <param name="pcd_save/pcd_save_en" type="bool" value="$(arg save_pcd)" />
+  <param name="pcd_save/file_name" type="str" value="fatu.pcd" />
+
+  <!-- Bracket rotation measured with this rig stationary on a level surface. -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="fast_lio2_rig_mount_tf"
+        args="0 0 0 0.001103583684 -0.239547336911 -0.000272288478 0.970884020541 body fast_lio2_rig_base" />
+
+  <node if="$(arg rviz)" pkg="rviz" type="rviz" name="fast_lio2_mid360_rviz"
+        args="-d $(find fast_lio)/rviz_cfg/mid360_internal_imu.rviz" />
+</launch>

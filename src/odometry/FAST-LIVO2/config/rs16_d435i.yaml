@@ -1,0 +1,102 @@
+# FAST-LIVO2 配置：RS16 + D435i
+# 外参来源（2026-08-03 最终确认）：
+#   - LiDAR→IMU 旋转：平行安装轴重排（雷达 X前/Y左/Z上 ↔ IMU/optical X右/Y下/Z前），
+#     与 LI-Init / VINS / Intel 出厂 extrinsic 三方一致
+#   - IMU 在雷达系 = 机械 RGB 光心(+0.081,-0.011,-0.0565) + 出厂 IMU 偏移(+0.011,+0.020,-0.005)
+#                   ≈ ( +0.092, +0.009, -0.062 )
+#   - LiDAR→Camera：机械安装值（雷达原点在 optical 系 t_O(R) = -0.011,-0.0565,-0.081）
+common:
+  img_topic: "/camera/color/image_raw"
+  lid_topic: "/rslidar_points"
+  imu_topic: "/camera/imu"
+  img_en: 1
+  lidar_en: 1
+  ros_driver_bug_fix: false
+
+extrin_calib:
+  # LiDAR→IMU：p_imu = extrinsic_R * p_lidar + extrinsic_T
+  # extrinsic_T = 雷达原点在 IMU 系 = -extrinsic_R * (IMU在雷达系)
+  extrinsic_T: [0.0093, -0.0616, -0.0923]
+  extrinsic_R: [0, -1, 0,
+                0, 0, -1,
+                1, 0, 0]
+  # LiDAR→Camera (D435i optical)：p_cam = Rcl * p_lidar + Pcl（机械安装值）
+  Rcl: [0, -1, 0,
+        0, 0, -1,
+        1, 0, 0]
+  Pcl: [-0.011, -0.0565, -0.081]
+
+time_offset:
+  # LI-Init 标定 "Time Lag IMU to LiDAR" = -101.3ms（原值沿用；接近 RS16 10Hz 整帧周期，
+  # 若建图变差可回退 0）。与 FAST-LIO2 config/rs16_d435i.yaml 保持一致。
+  imu_time_offset: 0.0
+  img_time_offset: 0.0
+  exposure_time_init: 0.0
+
+preprocess:
+  point_filter_num: 1
+  filter_size_surf: 0.2
+  lidar_type: 7 # 7=RoboSense (RS16 XYZIRT)
+  scan_line: 16
+  blind: 1.0
+
+vio:
+  max_iterations: 5
+  outlier_threshold: 1000
+  img_point_cov: 100
+  patch_size: 8
+  patch_pyrimid_level: 4
+  normal_en: true
+  raycast_en: false
+  inverse_composition_en: false
+  exposure_estimate_en: true
+  inv_expo_cov: 0.1
+
+imu:
+  imu_en: true
+  imu_int_frame: 30
+  acc_cov: 0.1
+  gyr_cov: 0.1
+  b_acc_cov: 0.0001
+  b_gyr_cov: 0.0001
+
+lio:
+  max_iterations: 5
+  dept_err: 0.02
+  beam_err: 0.05
+  min_eigen_value: 0.0025
+  voxel_size: 1.0
+  max_layer: 2
+  max_points_num: 50
+  layer_init_num: [5, 5, 5, 5, 5]
+
+local_map:
+  map_sliding_en: false
+  half_map_size: 100
+  sliding_thresh: 8
+
+uav:
+  imu_rate_odom: false
+  gravity_align_en: false
+
+publish:
+  dense_map_en: true
+  pub_effect_point_en: false
+  pub_plane_en: false
+  pub_scan_num: 1
+  blind_rgb_points: 0.0
+
+evo:
+  seq_name: "rs16_d435i"
+  pose_output_en: false
+
+pcd_save:
+  pcd_save_en: false
+  type: 0
+  colmap_output_en: false
+  filter_size_pcd: 0.15
+  interval: -1
+
+image_save:
+  img_save_en: false
+  interval: 1

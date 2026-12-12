@@ -1,0 +1,116 @@
+Panels:
+  - Class: rviz/Displays
+    Name: Displays
+  - Class: rviz/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz/Grid
+      Name: 地图水平参考
+      Enabled: true
+      Alpha: 0.25
+      Cell Size: 0.5
+      Color: 112; 125; 142
+      Plane: XY
+      Plane Cell Count: 20
+      Reference Frame: <Fixed Frame>
+    - Class: rviz/PointCloud2
+      Name: 雷达点云
+      Enabled: true
+      Topic: /cloud_registered
+      Position Transformer: XYZ
+      Color Transformer: AxisColor
+      Axis: Z
+      Autocompute Value Bounds:
+        Value: false
+        Min Value: -0.65
+        Max Value: 2.3
+      Use Fixed Frame: true
+      Style: Points
+      Size (Pixels): 1
+      Decay Time: 2.5
+      Queue Size: 10
+    - Class: rviz/Path
+      Name: 定位轨迹
+      Enabled: true
+      Topic: /path
+      Color: 45; 222; 235
+      Line Style: Billboards
+      Line Width: 0.025
+      Pose Style: None
+    - Class: rviz/Axes
+      Name: 支架坐标轴
+      Enabled: true
+      Reference Frame: fast_lio2_rig_base
+      Length: 0.45
+      Radius: 0.02
+    - Class: rviz/Axes
+      Name: MID360 内置 IMU 坐标轴
+      Enabled: false
+      Reference Frame: body
+      Length: 0.35
+      Radius: 0.015
+  Enabled: true
+  Global Options:
+    Background Color: 27; 34; 44
+    Fixed Frame: map
+    Frame Rate: 30
+  Tools:
+    - Class: rviz/Interact
+    - Class: rviz/MoveCamera
+    - Class: rviz/Select
+    - Class: rviz/FocusCamera
+    - Class: rviz/Measure
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Name: Current View
+      Target Frame: fast_lio2_rig_base
+      Distance: 8.6
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.35
+      Pitch: 0.8
+      Yaw: 2.45
+    Saved:
+      - Class: rviz/Orbit
+        Name: 恢复跟随视角
+        Target Frame: fast_lio2_rig_base
+        Distance: 8.6
+        Focal Point:
+          X: 0
+          Y: 0
+          Z: 0.35
+        Pitch: 0.8
+        Yaw: 2.45
+      - Class: rviz/Orbit
+        Name: 恢复全景斜视
+        Target Frame: <Fixed Frame>
+        Distance: 8.6
+        Focal Point:
+          X: -0.45
+          Y: 0.05
+          Z: 0.72
+        Pitch: 0.8
+        Yaw: 2.45
+      - Class: rviz/Orbit
+        Name: 俯视总览
+        Target Frame: <Fixed Frame>
+        Distance: 9.2
+        Focal Point:
+          X: -0.45
+          Y: 0.05
+          Z: 0.3
+        Pitch: 1.45
+        Yaw: 1.57
+Window Geometry:
+  Displays:
+    collapsed: false
+  Views:
+    collapsed: false
+  Hide Left Dock: false
+  Hide Right Dock: false
+  Width: 1680
+  Height: 930

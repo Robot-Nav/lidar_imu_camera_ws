@@ -1,0 +1,10 @@
+<launch>
+  <arg name="rviz" default="true" />
+  <node pkg="rslidar_sdk" name="rslidar_sdk_node" type="rslidar_sdk_node" output="screen">
+    <param name="config_path" value=""/>
+  </node>
+  <!-- rviz -->
+  <group if="$(arg rviz)">
+    <node pkg="rviz" name="rviz" type="rviz" args="-d $(find rslidar_sdk)/rviz/rviz.rviz" />
+  </group>
+</launch>

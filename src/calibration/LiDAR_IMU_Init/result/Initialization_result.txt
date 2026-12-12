@@ -1,0 +1,30 @@
+Initialization result:
+Rotation LiDAR to IMU (degree)     = -74.986512 -87.438436 163.873927
+Translation LiDAR to IMU (meter)   = -0.039404 -0.046930 -0.125100
+Time Lag IMU to LiDAR (second)     = -0.101329
+Bias of Gyroscope  (rad/s)         = -0.004865  0.002544  0.011884
+Bias of Accelerometer (meters/s^2) =  0.010221 -0.010315 -0.009441
+Gravity in World Frame(meters/s^2) =  0.944985 -0.367095 -9.757476
+
+Homogeneous Transformation Matrix from LiDAR to IMU: 
+-0.043040 -0.998878 -0.019781 -0.039404
+ 0.012454  0.019262 -0.999737 -0.046930
+ 0.998996 -0.043275  0.011611 -0.125100
+ 0.000000  0.000000  0.000000  1.000000
+
+
+Refinement result:
+Rotation LiDAR to IMU (degree)     = -68.843476 -87.615394 158.891760
+Translation LiDAR to IMU (meter)   =  0.006758 -0.080760 -0.130078
+Time Lag IMU to LiDAR (second)     = -0.101329
+Bias of Gyroscope  (rad/s)         =  0.000891 -0.003093 -0.003577
+Bias of Accelerometer (meters/s^2) =  0.013115 -0.016784 -0.011554
+Gravity in World Frame(meters/s^2) =  0.928989 -0.374289 -9.763576
+
+Homogeneous Transformation Matrix from LiDAR to IMU: 
+-0.038917 -0.999242  0.000434  0.006758
+ 0.015033 -0.001020 -0.999886 -0.080760
+ 0.999129 -0.038906  0.015061 -0.130078
+ 0.000000  0.000000  0.000000  1.000000
+
+

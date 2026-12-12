@@ -1,0 +1,14 @@
+# D435i RGB 640×480，取自本次 DVLC 标定录包的 /camera/color/camera_info
+
+cam_model: Pinhole
+cam_width: 640
+cam_height: 480
+scale: 0.5
+cam_fx: 603.7100219726562
+cam_fy: 603.70068359375
+cam_cx: 326.9019775390625
+cam_cy: 242.7565155029297
+cam_d0: 0.0
+cam_d1: 0.0
+cam_d2: 0.0
+cam_d3: 0.0

@@ -1,0 +1,13 @@
+# D435i RGB (camera_color_optical_frame) 内参，640x480，零畸变（color_camera_info.txt）
+cam_model: Pinhole
+cam_width: 640
+cam_height: 480
+scale: 1.0
+cam_fx: 604.457
+cam_fy: 604.577
+cam_cx: 328.495
+cam_cy: 240.873
+cam_d0: 0.0
+cam_d1: 0.0
+cam_d2: 0.0
+cam_d3: 0.0
