@@ -76,7 +76,8 @@ RS16 和 IMU 必须安装在同一个刚性支架上。标定过程中要求：
 
 ```bash
 source /opt/ros/noetic/setup.bash
-cd ~/lidar_imu_ws/src
+mkdir -p ~/lidar_imu_ws/src/drivers
+cd ~/lidar_imu_ws/src/drivers
 
 git clone --recursive https://github.com/RoboSense-LiDAR/rslidar_sdk.git
 ```
@@ -84,7 +85,7 @@ git clone --recursive https://github.com/RoboSense-LiDAR/rslidar_sdk.git
 若之前已经克隆但缺少子模块：
 
 ```bash
-cd ~/lidar_imu_ws/src/rslidar_sdk
+cd ~/lidar_imu_ws/src/drivers/rslidar_sdk
 git submodule update --init --recursive
 ```
 
@@ -118,7 +119,7 @@ timestamp
 修改：
 
 ```bash
-nano ~/lidar_imu_ws/src/rslidar_sdk/CMakeLists.txt
+nano ~/lidar_imu_ws/src/drivers/rslidar_sdk/CMakeLists.txt
 ```
 
 把：
@@ -138,14 +139,14 @@ set(POINT_TYPE XYZIRT)
 ```bash
 sed -i \
   's/set(POINT_TYPE XYZI)/set(POINT_TYPE XYZIRT)/' \
-  ~/lidar_imu_ws/src/rslidar_sdk/CMakeLists.txt
+  ~/lidar_imu_ws/src/drivers/rslidar_sdk/CMakeLists.txt
 ```
 
 确认：
 
 ```bash
 grep -n "set(POINT_TYPE" \
-  ~/lidar_imu_ws/src/rslidar_sdk/CMakeLists.txt
+  ~/lidar_imu_ws/src/drivers/rslidar_sdk/CMakeLists.txt
 ```
 
 应看到：
@@ -163,7 +164,7 @@ set(POINT_TYPE XYZIRT)
 编辑：
 
 ```bash
-nano ~/lidar_imu_ws/src/rslidar_sdk/config/config.yaml
+nano ~/lidar_imu_ws/src/drivers/rslidar_sdk/config/config.yaml
 ```
 
 单台 RS16 的关键配置：
@@ -282,7 +283,7 @@ source ~/lidar_imu_ws/setup_env.sh
 编辑：
 
 ```bash
-nano ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+nano ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 ```
 
 示例：
@@ -469,7 +470,7 @@ intensity
 
 ```bash
 grep -n "set(POINT_TYPE" \
-  ~/lidar_imu_ws/src/rslidar_sdk/CMakeLists.txt
+  ~/lidar_imu_ws/src/drivers/rslidar_sdk/CMakeLists.txt
 
 cd ~/lidar_imu_ws
 rm -rf build devel
@@ -524,7 +525,7 @@ PY
 编辑：
 
 ```bash
-nano ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/robosense.yaml
+nano ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/robosense.yaml
 ```
 
 RS16 + 外接 IMU 推荐初始配置：
@@ -585,7 +586,7 @@ scan_line: 16
 ```bash
 grep -nE \
   "lid_topic|imu_topic|lidar_type|scan_line|mean_acc_norm|orig_odom_freq|cut_frame_num" \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/robosense.yaml
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/robosense.yaml
 ```
 
 ---
@@ -730,14 +731,14 @@ rosbag play \
 
 ```bash
 cat \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/Initialization_result.txt
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt
 ```
 
 持续查看：
 
 ```bash
 watch -n 1 \
-  cat ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/Initialization_result.txt
+  cat ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt
 ```
 
 建议完整标定三次。三次结果相差很大时，优先检查：
@@ -799,7 +800,7 @@ rostopic echo -n 1 /rslidar_points/fields
 ```bash
 sed -i \
   's/set(POINT_TYPE XYZI)/set(POINT_TYPE XYZIRT)/' \
-  ~/lidar_imu_ws/src/rslidar_sdk/CMakeLists.txt
+  ~/lidar_imu_ws/src/drivers/rslidar_sdk/CMakeLists.txt
 
 cd ~/lidar_imu_ws
 rm -rf build devel
@@ -825,7 +826,7 @@ rostopic hz /imu/data
 
 ```bash
 grep -nE "lid_topic|imu_topic" \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/robosense.yaml
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/robosense.yaml
 ```
 
 ### 21.4 IMU 话题存在但没有数据
@@ -902,7 +903,7 @@ rostopic echo -n 1 /rslidar_points/fields
 echo "========== LI-Init config =========="
 grep -nE \
   "lid_topic|imu_topic|lidar_type|scan_line|mean_acc_norm|orig_odom_freq|cut_frame_num" \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/robosense.yaml
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/robosense.yaml
 ```
 
 最终应满足：

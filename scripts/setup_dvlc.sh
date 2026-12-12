@@ -3,15 +3,15 @@
 # direct_visual_lidar_calibration 源码编译安装脚本（更新版）
 # 目录布局:
 #   ~/lidar_imu_camera_ws/third_party/{gtsam,ceres-solver,iridescence}
-#   ~/lidar_imu_camera_ws/src/direct_visual_lidar_calibration
-# 用法: bash ~/lidar_imu_camera_ws/setup_dvlc.sh
+#   ~/lidar_imu_camera_ws/src/calibration/direct_visual_lidar_calibration
+# 用法: bash ~/lidar_imu_camera_ws/scripts/setup_dvlc.sh
 # 各步骤断点续跑，会提示 sudo 密码
 # ============================================================
 set -e
 
-WS=$HOME/lidar_imu_camera_ws
+WS="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 DEPS=$WS/third_party
-TOOL=$WS/src/direct_visual_lidar_calibration
+TOOL=$WS/src/calibration/direct_visual_lidar_calibration
 
 echo "========== [1/6] 修复 /usr/local 残缺 GLFW（让系统 3.3.2 生效）=========="
 if [ -f /usr/local/include/GLFW/glfw3.h ]; then

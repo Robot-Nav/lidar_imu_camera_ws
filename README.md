@@ -16,48 +16,16 @@
 本项目主要用于 **LiDAR 与外接 IMU 的时空标定**，涵盖外参（旋转、平移）、时间偏移以及 IMU 零偏的联合估计。标定完成后，将结果直接写入 FAST-LIO2 / FAST-LIVO2 的配置文件，实现高精度实时激光惯性建图与激光-惯性-视觉融合建图。
 
 同时覆盖 **D435i 内置 IMU 内参标定** 与 **内置相机–IMU 外参 / 时间偏移联合优化**（基于 VINS-Mono），以及 **LiDAR–Camera 外参标定**（FAST-Calib / direct_visual_lidar_calibration），形成 LiDAR、Camera、IMU 三类传感器标定的完整闭环。
-例如：
 
-**手持支架**：<img width="400" height="500" alt="736505692-3b643508-f990-454a-8829-0c42c880408f" src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" /><img width="400" height="500" alt="cfcfa1d999ef9397bf06ffa23b14fcfb" src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" />
+[查看手持支架、CAD 文件和 MID360 视场角可视化](./hardware/README.md)。
 
-
-
-
-
-**3D打印件**：<img width="400" alt="629522958-44064b1e-27bb-43ea-94eb-430dd4f8e14e_compressed" src="https://github.com/user-attachments/assets/11599551-8a58-4386-82f5-277cf04f73ce" />
-
-[Mid360雷达+D435i相机3D打印支架](https://makerworld.com/zh/models/1838891-d435i-and-mid360-radar-vision-integrated-bracket-m)
-
-
-
-
-
-
-目前包含三套标定方案：
+## 标定指南
 
 | 方案 | LiDAR | IMU | 标定指南 |
 |------|-------|-----|---------|
-| 方案一 | Livox MID360 | 超核（Hipnuc）IMU | [Mid360_超核IMU_LiDAR_IMU_Init完整标定与排错指南.md](./Mid360_超核IMU_LiDAR_IMU_Init完整标定与排错指南.md) |
-| 方案二 | RoboSense 16 线 | 外接 IMU | [RS16_外接IMU_LiDAR_IMU_Init标定指南.md](./RS16_外接IMU_LiDAR_IMU_Init标定指南.md) |
-| 方案三 | D435i 内置 RGB 相机 | D435i 内置 IMU（BMI055） | [D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md](./D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md) |
-
-
-
-
-## 😎 lidar与camera标定用的（附加）：
-
-- **[direct_visual_lidar_calibration](https://github.com/koide3/direct_visual_lidar_calibration)**（无目标板标定，MID360+D435i）：依赖安装与编译一键脚本 [setup_dvlc.sh](./setup_dvlc.sh)（GTSAM / Ceres 2.x / Iridescence）
-- **[FAST-Calib](https://github.com/hku-mars/FAST-Calib)**（目标板标定，约 1 秒完成）：已集成于 `src/FAST-Calib`，标定结果可直接写入 FAST-LIVO2 配置
-
-
-
-最终mid360雷达+D435i相机+超核imu跑了一下fast-lio2以及fast-livo2：
-
-
-<img width="1705" height="903" alt="fast-livo2" src="https://github.com/user-attachments/assets/0e172978-f3de-4de5-86f4-8bf34a6e20dc" />
-
-
-
+| 方案一 | Livox MID360 | 超核（Hipnuc）IMU | [Mid360_超核IMU_LiDAR_IMU_Init完整标定与排错指南.md](./docs/calibration/Mid360_超核IMU_LiDAR_IMU_Init完整标定与排错指南.md) |
+| 方案二 | RoboSense 16 线 | 外接 IMU | [RS16_外接IMU_LiDAR_IMU_Init标定指南.md](./docs/calibration/RS16_外接IMU_LiDAR_IMU_Init标定指南.md) |
+| 方案三 | D435i 内置 RGB 相机 | D435i 内置 IMU（BMI055） | [D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md](./docs/calibration/D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md) |
 
 ## ✨ 功能特点
 
@@ -71,30 +39,17 @@
 
 ## 📁 目录结构
 
-```
-lidar_imu_camera_ws/
-├── src/
-│   ├── FAST_LIO/                 # FAST-LIO2 激光-惯性建图（已集成标定外参）
-│   ├── FAST-LIVO2/               # FAST-LIVO2 激光-惯性-视觉融合建图
-│   ├── FAST-Calib/               # LiDAR-Camera 目标板标定（FAST-LIVO2 配套）
-│   ├── LiDAR_IMU_Init/           # LI-Init 时空标定程序
-│   ├── VINS-Mono/                # VINS-Mono（相机-IMU 联合标定 / VIO）
-│   ├── d435i_vins_calib/         # D435i RGB+IMU 专用启动 / 配置包
-│   ├── direct_visual_lidar_calibration/  # LiDAR-Camera 无目标板标定（独立编译）
-│   ├── livox_ros_driver2/        # Livox 雷达驱动（ROS1）
-│   ├── rslidar_sdk/              # RoboSense 雷达驱动
-│   ├── vikit_common/ vikit_ros/  # FAST-LIVO2 依赖（Vikit）
-│   ├── hipnuc_imu/               # 超核 IMU 驱动
-│   └── hipnuc_lib_package/       # 超核 IMU 解码库
-├── results/                      # 标定结果记录（本机产物，未纳入 git）
-├── D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md
-├── Mid360_超核IMU_LiDAR_IMU_Init完整标定与排错指南.md
-├── RS16_外接IMU_LiDAR_IMU_Init标定指南.md
-├── run_vins_bag.sh               # 离线跑 VINS-Mono 一键脚本（自动开 4 终端）
-├── setup_dvlc.sh                 # direct_visual_lidar_calibration 编译安装脚本
-├── LICENSE
-└── README.md
-```
+| 目录 | 内容 |
+| --- | --- |
+| [`src/calibration/`](./src/calibration/) | LiDAR、相机和 IMU 标定工具 |
+| [`src/odometry/`](./src/odometry/) | FAST-LIO2、FAST-LIVO2 和 VINS-Mono |
+| [`src/drivers/`](./src/drivers/) | 雷达驱动和点云格式转换 |
+| [`src/libraries/`](./src/libraries/) | FAST-LIVO2 使用的 Vikit 库 |
+| [`docs/calibration/`](./docs/calibration/) | MID360、RS16 和 D435i 的标定指南 |
+| [`scripts/`](./scripts/) | VINS-Mono 录包回放和 DVLC 依赖安装 |
+| [`hardware/`](./hardware/README.md) | 手持支架模型、实物照片和 MID360 视场角可视化 |
+
+使用外接超核 IMU 时，按 [MID360 标定指南](./docs/calibration/Mid360_超核IMU_LiDAR_IMU_Init完整标定与排错指南.md) 将 `hipnuc_imu` 和 `hipnuc_lib_package` 放入 `src/drivers/`，再编译工作区。
 
 ## 🔧 环境依赖
 
@@ -106,9 +61,9 @@ lidar_imu_camera_ws/
 | PCL | ≥ 1.8 |
 | Eigen | ≥ 3.3 |
 
-### 第三方 SDK（需手动安装）
+### 第三方依赖
 
-以下 SDK 体积较大，未纳入仓库，请按官方说明安装到系统路径（`/usr/local/lib`）：
+按官方说明将 Livox SDK 安装到系统路径（`/usr/local/lib`）。编译 FAST-LIVO2 和 Vikit 需要旧版 Sophus（提供 `sophus/so3.h` 与 `libSophus.so`），其安装位置应与下方 CMake 参数一致。
 
 - **Livox-SDK2** — [github.com/Livox-SDK/Livox-SDK2](https://github.com/Livox-SDK/Livox-SDK2)
   ```bash
@@ -127,18 +82,24 @@ cd lidar_imu_camera_ws
 
 # 编译（livox_ros_driver2 需指定 ROS1 版本）
 source /opt/ros/noetic/setup.bash
+livox_package=src/drivers/livox_ros_driver2
+test -f "$livox_package/package.xml" || cp "$livox_package/package_ROS1.xml" "$livox_package/package.xml"
+
+# FAST-LIVO2 和 Vikit 使用安装在 /usr/local 的旧版 Sophus
 catkin_make -DCMAKE_BUILD_TYPE=Release \
   -DROS_EDITION=ROS1 \
   -DCeres_DIR=/usr/lib/cmake/Ceres \
-  -DSophus_DIR=/home/zjs/SophusConfig \
+  -DSophus_DIR=/opt/ros/noetic/share/sophus/cmake \
+  -DSophus_INCLUDE_DIRS=/usr/local/include \
+  -DSophus_LIBRARIES=/usr/local/lib/libSophus.so \
   -DCATKIN_BLACKLIST_PACKAGES="direct_visual_lidar_calibration"
 
 source devel/setup.bash
 ```
 
-> ⚠️ **Ceres 版本冲突**：本工作区大部分包（LiDAR_IMU_Init、VINS-Mono 等）使用 Ceres **1.x** 旧 API（`ceres::LocalParameterization`），而 [direct_visual_lidar_calibration](./src/direct_visual_lidar_calibration) 依赖其自带的 Sophus 2.x，要求 Ceres **2.x**（`ceres/manifold.h`）。两者互斥，当前统一使用 apt 的 **Ceres 1.14**，并通过 `CATKIN_BLACKLIST_PACKAGES` 排除 direct_visual_lidar_calibration。若源码安装过 Ceres 2.x 到 `/usr/local`，请先移走，避免头文件被优先搜索到（详见 [注意事项](#️-注意事项)）。
+> ⚠️ **Ceres 版本冲突**：本工作区大部分包（LiDAR_IMU_Init、VINS-Mono 等）使用 Ceres **1.x** 旧 API（`ceres::LocalParameterization`），而 [direct_visual_lidar_calibration](./src/calibration/direct_visual_lidar_calibration) 依赖其自带的 Sophus 2.x，要求 Ceres **2.x**（`ceres/manifold.h`）。两者互斥，当前统一使用 apt 的 **Ceres 1.14**，并通过 `CATKIN_BLACKLIST_PACKAGES` 排除 direct_visual_lidar_calibration。若源码安装过 Ceres 2.x 到 `/usr/local`，请先移走，避免头文件被优先搜索到（详见 [注意事项](#注意事项)）。
 
-> 🛠️ **direct_visual_lidar_calibration 独立编译**：该包与主工作区依赖冲突，单独用 [setup_dvlc.sh](./setup_dvlc.sh) 安装（自动编译 GTSAM → Ceres 2.x → Iridescence → 工具本体，并修复 /usr/local 残缺 GLFW）。注意脚本最后会对主工作区执行 `catkin_make`，若需保持主工作区 Ceres 1.14，编译 DVLC 前后请按注意事项 4 移走 /usr/local 下的 Ceres 2.x。
+> 🛠️ **direct_visual_lidar_calibration 独立编译**：该包与主工作区依赖冲突，单独用 [setup_dvlc.sh](./scripts/setup_dvlc.sh) 安装（自动编译 GTSAM → Ceres 2.x → Iridescence → 工具本体，并修复 /usr/local 残缺 GLFW）。注意脚本最后会对主工作区执行 `catkin_make`，若需保持主工作区 Ceres 1.14，编译 DVLC 前后请按注意事项 4 移走 /usr/local 下的 Ceres 2.x。
 
 ## 📐 标定流程
 
@@ -146,7 +107,7 @@ source devel/setup.bash
 
 1. **录包或在线标定**：充分激励（六自由度运动），覆盖各轴旋转与平移
 2. **离线标定**时记得关闭 `use_sim_time`
-3. **获取结果**：标定完成后查看 `src/LiDAR_IMU_Init/result/Initialization_result.txt`，取 **Refinement result**（精化结果）
+3. **获取结果**：标定完成后查看 `src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt`，取 **Refinement result**（精化结果）
 4. **写入配置**：将外参矩阵 `R`、平移 `T`、时间偏移填入 FAST-LIO2 配置文件
 
 > 💡 标定结果中给出的是 **LiDAR → IMU** 的齐次变换矩阵，与 FAST-LIO2 的 `extrinsic_R` / `extrinsic_T` 约定一致（`P_imu = R * P_lidar + T`），可直接填入。
@@ -175,7 +136,7 @@ roslaunch fast_lio mapping_mid360.launch
 
 ### 标定结果示例
 
-下表为 MID360 + 超核 IMU 的标定结果（已写入 [`src/FAST_LIO/config/mid360.yaml`](./src/FAST_LIO/config/mid360.yaml)）：
+下表为 MID360 + 超核 IMU 的标定结果（已写入 [`src/odometry/FAST_LIO/config/mid360.yaml`](./src/odometry/FAST_LIO/config/mid360.yaml)）：
 
 | 参数 | 值 |
 |------|-----|
@@ -186,20 +147,20 @@ roslaunch fast_lio mapping_mid360.launch
 
 ## 🎥 D435i 相机–IMU 标定（VINS-Mono）
 
-完整流程见 [D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md](./D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md)，要点：
+完整流程见 [D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md](./docs/calibration/D435i中imu内参标定以及内置相机与imu内参优化联合标定指南.md)，要点：
 
 1. **IMU 内参**：用 RealSense 官方 `rs-imu-calibration.py` 做六面静止标定，把 Accel/Gyro Motion Intrinsic 写入 EEPROM（本机 `norm(fixed data)` = 9.805369，接近标准重力）
 2. **相机内参**：固定 RGB `640×480@30Hz`，直接读取 `/camera/color/camera_info` 出厂参数，不做在线优化
 3. **联合优化**：VINS-Mono 以出厂 `Color → Gyro` 外参为初值（`estimate_extrinsic=1`、`estimate_td=1`）离线优化外参与时间偏移
-4. **一键运行**：录好 bag 后执行 `bash run_vins_bag.sh <bag路径> [倍速]`，自动打开 roscore / VINS / RViz / rosbag 四个终端窗口
+4. **一键运行**：录好 bag 后执行 `bash scripts/run_vins_bag.sh <bag路径> [倍速]`，自动打开 roscore / VINS / RViz / rosbag 四个终端窗口
 
-D435i RGB→IMU 最终外参（Run1+Run2 均值，旋转差 0.054°、平移差 <3.1 mm，已固化到 [d435i_final.yaml](./src/VINS-Mono/config/d435i/d435i_final.yaml)）：
+D435i RGB→IMU 最终外参（Run1+Run2 均值，旋转差 0.054°、平移差 <3.1 mm，已固化到 [d435i_final.yaml](./src/odometry/VINS-Mono/config/d435i/d435i_final.yaml)）：
 
 | 参数 | 值 |
 |------|-----|
 | `extrinsicTranslation` | `[-0.023231, 0.008525, 0.002254]` m |
 | `td`（t_imu = t_image + td） | `0.00881` s |
-| `extrinsicRotation` | 见 [d435i_final.yaml](./src/VINS-Mono/config/d435i/d435i_final.yaml) |
+| `extrinsicRotation` | 见 [d435i_final.yaml](./src/odometry/VINS-Mono/config/d435i/d435i_final.yaml) |
 | 最终配置 | `estimate_extrinsic=0`、`estimate_td=0`（固化） |
 
 > ⚠️ D435i IMU 0 帧问题：ROS apt 版 librealsense **2.50 无 IIO 后端**，需软链到 **2.58.3**，且**切勿屏蔽 `hid_sensor_hub`**；`accel_fps` 只支持 250/63，不要设为 200（详见指南 20.8 节）。
@@ -208,14 +169,14 @@ D435i RGB→IMU 最终外参（Run1+Run2 均值，旋转差 0.054°、平移差 
 
 两套工具任选其一：
 
-- **FAST-Calib**（目标板，约 1 秒完成）：`src/FAST-Calib`。单场景 `roslaunch fast_calib calib.launch`，至少 3 个场景后 `roslaunch fast_calib multi_calib.launch` 联合优化
-- **direct_visual_lidar_calibration**（无目标板）：依赖安装与编译用 [setup_dvlc.sh](./setup_dvlc.sh)，可先用 `initial_guess_auto` 得初值、再用 `calibrate` 精化
+- **[FAST-Calib](./src/calibration/FAST-Calib/)**（目标板，约 1 秒完成）：`src/calibration/FAST-Calib`。单场景 `roslaunch fast_calib calib.launch`，至少 3 个场景后 `roslaunch fast_calib multi_calib.launch` 联合优化
+- **[direct_visual_lidar_calibration](./src/calibration/direct_visual_lidar_calibration/)**（无目标板）：依赖安装与编译用 [setup_dvlc.sh](./scripts/setup_dvlc.sh)，可先用 `initial_guess_auto` 得初值、再用 `calibrate` 精化
 
-FAST-LIVO2 配置 [mid360.yaml](./src/FAST-LIVO2/config/mid360.yaml) 已写入 LiDAR→IMU 外参 `extrinsic_R/T` 与 LiDAR→Camera 外参 `Rcl/Pcl`。
+FAST-LIVO2 配置 [mid360.yaml](./src/odometry/FAST-LIVO2/config/mid360.yaml) 已写入 LiDAR→IMU 外参 `extrinsic_R/T` 与 LiDAR→Camera 外参 `Rcl/Pcl`。
 
 ## 🔗 FAST-LIVO2 融合建图
 
-MID360 + D435i + 超核 IMU 三传感器激光-惯性-视觉融合建图，外参已固化在 [mid360.yaml](./src/FAST-LIVO2/config/mid360.yaml)，依次启动：
+MID360 + D435i + 超核 IMU 三传感器激光-惯性-视觉融合建图，外参已固化在 [mid360.yaml](./src/odometry/FAST-LIVO2/config/mid360.yaml)，依次启动：
 
 **终端 1 — IMU**：`roslaunch hipnuc_imu imu_msg.launch`
 **终端 2 — LiDAR**：`roslaunch livox_ros_driver2 msg_MID360.launch`
@@ -227,9 +188,13 @@ source devel/setup.bash
 roslaunch fast_livo mapping_mid360.launch
 ```
 
+MID360、D435i 和超核 IMU 的融合建图效果如下。
+
+<img width="1705" height="903" alt="fast-livo2" src="https://github.com/user-attachments/assets/0e172978-f3de-4de5-86f4-8bf34a6e20dc" />
+
 ## 🧭 RS16 建图（rslidar_sdk）
 
-RoboSense 16 线经 [rslidar_sdk](./src/rslidar_sdk) 驱动发布点云，配合外接 IMU 跑 FAST-LIO2：
+RoboSense 16 线经 [rslidar_sdk](./src/drivers/rslidar_sdk) 驱动发布点云，配合外接 IMU 跑 FAST-LIO2：
 
 ```bash
 source devel/setup.bash
@@ -237,7 +202,7 @@ roslaunch rslidar_sdk start.launch                 # RS16 驱动
 roslaunch fast_lio mapping_robosense16.launch      # FAST-LIO2 建图
 ```
 
-## ⚠️ 注意事项
+## 注意事项
 
 1. **先标定后建图**：可录包离线标定，或直接在线标定；离线标定记得关闭 `use_sim_time` 仿真时间
 2. **配置话题**：标定完成后，按所用雷达与 IMU 修改 FAST-LIO2 对应 yaml 的 `lid_topic` / `imu_topic` 等参数

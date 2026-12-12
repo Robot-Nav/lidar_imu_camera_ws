@@ -11,10 +11,12 @@
 ```text
 lidar_imu_ws/
 ├── src/
-│   ├── livox_ros_driver2
-│   ├── hipnuc_imu
-│   ├── hipnuc_lib_package
-│   └── LiDAR_IMU_Init
+│   ├── drivers/
+│   │   ├── livox_ros_driver2
+│   │   ├── hipnuc_imu
+│   │   └── hipnuc_lib_package
+│   └── calibration/
+│       └── LiDAR_IMU_Init
 └── third_party/
     ├── Livox-SDK2
     └── hipnuc_products
@@ -67,15 +69,15 @@ source /opt/ros/noetic/setup.bash
 # 二、创建工作空间
 
 ```bash
-mkdir -p ~/lidar_imu_ws/src
+mkdir -p ~/lidar_imu_ws/src/{drivers,calibration}
 mkdir -p ~/lidar_imu_ws/third_party
 ```
 
 检查目录：
 
 ```bash
-tree -L 2 ~/lidar_imu_ws 2>/dev/null || \
-find ~/lidar_imu_ws -maxdepth 2 -type d
+tree -L 3 ~/lidar_imu_ws 2>/dev/null || \
+find ~/lidar_imu_ws -maxdepth 3 -type d
 ```
 
 ---
@@ -121,7 +123,7 @@ ldconfig -p | grep -i livox
 # 四、下载 Mid-360 ROS 驱动
 
 ```bash
-cd ~/lidar_imu_ws/src
+cd ~/lidar_imu_ws/src/drivers
 
 git clone https://github.com/Livox-SDK/livox_ros_driver2.git
 ```
@@ -129,10 +131,10 @@ git clone https://github.com/Livox-SDK/livox_ros_driver2.git
 确认目录：
 
 ```bash
-ls ~/lidar_imu_ws/src/livox_ros_driver2
+ls ~/lidar_imu_ws/src/drivers/livox_ros_driver2
 ```
 
-Livox 官方要求把驱动克隆到 `[工作空间]/src/`，ROS Noetic 使用 `./build.sh ROS1` 编译。([GitHub][1])
+Livox 官方安装说明使用 `[工作空间]/src/`；本指南将驱动放在 `src/drivers/`。([GitHub][1])
 
 ---
 
@@ -151,18 +153,18 @@ git clone https://github.com/hipnuc/products.git hipnuc_products
 ```bash
 cp -a \
   ~/lidar_imu_ws/third_party/hipnuc_products/examples/ROS_Melodic/serial_imu_ws/src/hipnuc_imu \
-  ~/lidar_imu_ws/src/
+  ~/lidar_imu_ws/src/drivers/
 
 cp -a \
   ~/lidar_imu_ws/third_party/hipnuc_products/examples/ROS_Melodic/serial_imu_ws/src/hipnuc_lib_package \
-  ~/lidar_imu_ws/src/
+  ~/lidar_imu_ws/src/drivers/
 ```
 
 检查：
 
 ```bash
-ls ~/lidar_imu_ws/src/hipnuc_imu
-ls ~/lidar_imu_ws/src/hipnuc_lib_package
+ls ~/lidar_imu_ws/src/drivers/hipnuc_imu
+ls ~/lidar_imu_ws/src/drivers/hipnuc_lib_package
 ```
 
 在本次实测使用的超核 ROS1 驱动版本中，`hipnuc_imu/package.xml` 声明依赖 `hipnuc_lib_package`。如果只复制 `hipnuc_imu`，运行 `rosdep install` 时会出现：
@@ -171,14 +173,14 @@ ls ~/lidar_imu_ws/src/hipnuc_lib_package
 hipnuc_imu: Cannot locate rosdep definition for [hipnuc_lib_package]
 ```
 
-因此两个包必须同时放入 `~/lidar_imu_ws/src`。
+因此两个包都放入 `~/lidar_imu_ws/src/drivers/`。
 
 ---
 
 # 六、下载 LiDAR_IMU_Init
 
 ```bash
-cd ~/lidar_imu_ws/src
+cd ~/lidar_imu_ws/src/calibration
 
 git clone https://github.com/hku-mars/LiDAR_IMU_Init.git
 ```
@@ -186,7 +188,7 @@ git clone https://github.com/hku-mars/LiDAR_IMU_Init.git
 检查：
 
 ```bash
-ls ~/lidar_imu_ws/src/LiDAR_IMU_Init
+ls ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init
 ```
 
 ---
@@ -198,7 +200,7 @@ ls ~/lidar_imu_ws/src/LiDAR_IMU_Init
 执行：
 
 ```bash
-cd ~/lidar_imu_ws/src/LiDAR_IMU_Init
+cd ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init
 ```
 
 先查看旧依赖：
@@ -272,7 +274,7 @@ Mid-360点云：/livox/lidar
 执行：
 
 ```bash
-cd ~/lidar_imu_ws/src/LiDAR_IMU_Init
+cd ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init
 ```
 
 修改 `mid360.yaml` 的 IMU 话题：
@@ -314,7 +316,7 @@ initialization:
 打开配置：
 
 ```bash
-nano ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+nano ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 ```
 
 也可以直接用命令修改：
@@ -322,25 +324,25 @@ nano ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
 ```bash
 sed -i \
   's#^imu_serial:.*#imu_serial: "/dev/ttyUSB0"#' \
-  ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+  ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 
 sed -i \
   's#^baud_rate:.*#baud_rate: 115200#' \
-  ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+  ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 
 sed -i \
   's#^frame_id:.*#frame_id: "imu_link"#' \
-  ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+  ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 
 sed -i \
   's#^imu_topic:.*#imu_topic: "/imu/data"#' \
-  ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+  ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 ```
 
 查看配置：
 
 ```bash
-cat ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+cat ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 ```
 
 应类似：
@@ -364,7 +366,7 @@ imu_topic_costom: "/imu_package_hipnuc"
 `livox_ros_driver2` 仓库默认保存为 `package_ROS1.xml`，先复制成标准文件：
 
 ```bash
-cd ~/lidar_imu_ws/src/livox_ros_driver2
+cd ~/lidar_imu_ws/src/drivers/livox_ros_driver2
 
 cp -f package_ROS1.xml package.xml
 ```
@@ -387,19 +389,16 @@ rosdep install \
 
 # 十一、编译整个工作空间
 
-使用 Livox 官方 ROS1 编译脚本：
+在工作空间根目录进行 ROS1 编译：
 
 ```bash
 source /opt/ros/noetic/setup.bash
 
-cd ~/lidar_imu_ws/src/livox_ros_driver2
-
-chmod +x build.sh
-
-./build.sh ROS1
+cd ~/lidar_imu_ws
+catkin_make -DROS_EDITION=ROS1
 ```
 
-这个脚本会调用工作空间根目录下的 `catkin_make`，同时编译：
+这条命令会同时编译：
 
 ```text
 livox_ros_driver2
@@ -408,7 +407,7 @@ hipnuc_imu
 LiDAR_IMU_Init
 ```
 
-官方 `build.sh` 在 ROS1 模式下会复制 ROS1 的 `package.xml`，然后返回工作空间执行 `catkin_make`。([GitHub][6])
+上一步准备的 ROS1 `package.xml` 供 Catkin 识别 Livox 驱动包。([GitHub][6])
 
 编译完成后加载环境：
 
@@ -429,9 +428,9 @@ rospack find lidar_imu_init
 正常输出类似：
 
 ```text
-/home/zjs/lidar_imu_ws/src/livox_ros_driver2
-/home/zjs/lidar_imu_ws/src/hipnuc_imu
-/home/zjs/lidar_imu_ws/src/LiDAR_IMU_Init
+/home/zjs/lidar_imu_ws/src/drivers/livox_ros_driver2
+/home/zjs/lidar_imu_ws/src/drivers/hipnuc_imu
+/home/zjs/lidar_imu_ws/src/calibration/LiDAR_IMU_Init
 ```
 
 ---
@@ -504,7 +503,7 @@ ls -l /dev/ttyUSB0
 ```bash
 sed -i \
   's#^imu_serial:.*#imu_serial: "/dev/ttyUSB1"#' \
-  ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+  ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 ```
 
 如果 IMU 实际波特率不是 `115200`，例如 `460800`：
@@ -512,7 +511,7 @@ sed -i \
 ```bash
 sed -i \
   's#^baud_rate:.*#baud_rate: 460800#' \
-  ~/lidar_imu_ws/src/hipnuc_imu/config/hipnuc_config.yaml
+  ~/lidar_imu_ws/src/drivers/hipnuc_imu/config/hipnuc_config.yaml
 ```
 
 超核 ROS1 官方示例支持 `115200` 和 `460800`，驱动值必须与 IMU 当前配置一致。([GitHub][7])
@@ -609,7 +608,7 @@ PY
 ```bash
 sed -i \
   's#^[[:space:]]*mean_acc_norm:.*#  mean_acc_norm: 1.0#' \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/mid360.yaml
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml
 ```
 
 如果结果接近：
@@ -623,7 +622,7 @@ sed -i \
 ```bash
 sed -i \
   's#^[[:space:]]*mean_acc_norm:.*#  mean_acc_norm: 9.805#' \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/mid360.yaml
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml
 ```
 
 超核官方示例中的静止加速度数据模长接近 `1`，因此你这个驱动版本有可能输出 `g`，不能直接假定一定是 `9.805 m/s²`。应以上面实测结果为准。([GitHub][7])
@@ -665,7 +664,7 @@ ping -c 4 192.168.1.12
 查看配置：
 
 ```bash
-cat ~/lidar_imu_ws/src/livox_ros_driver2/config/MID360_config.json
+cat ~/lidar_imu_ws/src/drivers/livox_ros_driver2/config/MID360_config.json
 ```
 
 检查关键 IP：
@@ -673,13 +672,13 @@ cat ~/lidar_imu_ws/src/livox_ros_driver2/config/MID360_config.json
 ```bash
 grep -nE \
   'cmd_data_ip|push_msg_ip|point_data_ip|imu_data_ip|"ip"' \
-  ~/lidar_imu_ws/src/livox_ros_driver2/config/MID360_config.json
+  ~/lidar_imu_ws/src/drivers/livox_ros_driver2/config/MID360_config.json
 ```
 
 如果雷达实际 IP 不是 `192.168.1.12`，使用编辑器修改：
 
 ```bash
-nano ~/lidar_imu_ws/src/livox_ros_driver2/config/MID360_config.json
+nano ~/lidar_imu_ws/src/drivers/livox_ros_driver2/config/MID360_config.json
 ```
 
 ---
@@ -836,14 +835,14 @@ Mid-360 和超核 IMU 必须刚性固定，运动过程中不能发生相对位�
 
 ```bash
 cat \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/Initialization_result.txt
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt
 ```
 
 也可以持续观察：
 
 ```bash
 watch -n 1 \
-  cat ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/Initialization_result.txt
+  cat ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt
 ```
 
 官方说明结果会写入该文件，其中包含旋转、平移以及时间偏移。([GitHub][11])
@@ -903,20 +902,20 @@ common:
 检查前 15 行：
 
 ```bash
-nl -ba ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/mid360.yaml | head -15
+nl -ba ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml | head -15
 ```
 
 检查 Tab：
 
 ```bash
-grep -nP $'\t' ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/mid360.yaml
+grep -nP $'\t' ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml
 ```
 
 若有 Tab，替换成两个空格：
 
 ```bash
 sed -i $'s/\t/  /g' \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/config/mid360.yaml
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml
 ```
 
 验证 YAML：
@@ -925,7 +924,7 @@ sed -i $'s/\t/  /g' \
 python3 - <<'PY'
 import yaml
 
-path = "/home/zjs/lidar_imu_ws/src/LiDAR_IMU_Init/config/mid360.yaml"
+path = "/home/zjs/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml"
 
 with open(path, "r", encoding="utf-8") as f:
     data = yaml.safe_load(f)
@@ -986,7 +985,7 @@ find ~/lidar_imu_ws/devel \
 
 ```bash
 source /opt/ros/noetic/setup.bash
-cd ~/lidar_imu_ws/src/livox_ros_driver2
+cd ~/lidar_imu_ws/src/drivers/livox_ros_driver2
 ./build.sh ROS1
 source ~/lidar_imu_ws/devel/setup.bash
 ```
@@ -1359,23 +1358,23 @@ Initialization and refinement result is written to ...
 检查结果文件：
 
 ```bash
-cat ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/Initialization_result.txt
+cat ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt
 ```
 
 立即备份，避免下一次标定覆盖：
 
 ```bash
 cp \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/Initialization_result.txt \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/mid360_hipnuc_calib_01.txt
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt \
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/mid360_hipnuc_calib_01.txt
 ```
 
 带时间命名备份：
 
 ```bash
 cp \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/Initialization_result.txt \
-  ~/lidar_imu_ws/src/LiDAR_IMU_Init/result/mid360_hipnuc_$(date +%Y%m%d_%H%M%S).txt
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/Initialization_result.txt \
+  ~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/result/mid360_hipnuc_$(date +%Y%m%d_%H%M%S).txt
 ```
 
 ---

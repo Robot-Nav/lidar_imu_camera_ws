@@ -565,11 +565,11 @@ control_transfer returned error
 创建：
 
 ```bash
-mkdir -p ~/lidar_imu_camera_ws/src/d435i_vins_calib/launch
-mkdir -p ~/lidar_imu_camera_ws/src/d435i_vins_calib/config
-mkdir -p ~/lidar_imu_camera_ws/src/d435i_vins_calib/scripts
+mkdir -p ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/launch
+mkdir -p ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/config
+mkdir -p ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/scripts
 
-nano ~/lidar_imu_camera_ws/src/d435i_vins_calib/launch/d435i_rgb_imu.launch
+nano ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/launch/d435i_rgb_imu.launch
 ```
 
 写入：
@@ -847,7 +847,7 @@ rospack find vins_estimator
 创建：
 
 ```bash
-nano ~/lidar_imu_camera_ws/src/d435i_vins_calib/config/d435i_vins.yaml
+nano ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/config/d435i_vins.yaml
 ```
 
 模板：
@@ -986,7 +986,7 @@ visualize_camera_size: 0.4
 创建：
 
 ```bash
-nano ~/lidar_imu_camera_ws/src/d435i_vins_calib/launch/d435i_vins_calib.launch
+nano ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/launch/d435i_vins_calib.launch
 ```
 
 写入：
@@ -1385,15 +1385,15 @@ T_imu_cam = Color → Gyro
 
 ```bash
 cp \
-  ~/lidar_imu_camera_ws/src/d435i_vins_calib/config/d435i_vins.yaml \
-  ~/lidar_imu_camera_ws/src/d435i_vins_calib/config/d435i_vins_final.yaml
+  ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/config/d435i_vins.yaml \
+  ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/config/d435i_vins_final.yaml
 ```
 
 编辑：
 
 ```bash
 nano \
-  ~/lidar_imu_camera_ws/src/d435i_vins_calib/config/d435i_vins_final.yaml
+  ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/config/d435i_vins_final.yaml
 ```
 
 将：

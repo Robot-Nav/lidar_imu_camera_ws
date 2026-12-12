@@ -14,6 +14,12 @@ bags/
 *.pcd
 PCD/
 
+# 工作区本地输出
+/calib_results/
+/results/
+/maps/
+/imgui.ini
+
 # 第三方 SDK（见 README 安装说明）
 third_party/
 
@@ -44,6 +50,6 @@ __pycache__/
 Thumbs.db
 
 # 上游仓库的大体积演示动图（非本项目内容，避免拖慢克隆）
-src/FAST_LIO/doc/*.gif
-src/LiDAR_IMU_Init/image/*.gif
+src/odometry/FAST_LIO/doc/*.gif
+src/calibration/LiDAR_IMU_Init/image/*.gif
 *.pdf
