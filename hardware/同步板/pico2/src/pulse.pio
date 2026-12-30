@@ -1,0 +1,19 @@
+; Both SMs run at clk_sys. ISR and OSR stay constant.
+; Each half takes SET + MOV + (X + 1) JMP cycles. Wrap costs zero.
+.program pulse
+.wrap_target
+rise:
+    set pins, 1
+    mov x, isr
+high:
+    jmp x-- high
+    set pins, 0
+    mov x, osr
+public low:
+    jmp x-- low
+.wrap
+; Only TRAIN extends WRAP_TOP to park. Count this extra cycle in
+; the low time, then leave the pin low indefinitely after pulse 120.
+    jmp y-- rise
+public park:
+    jmp park

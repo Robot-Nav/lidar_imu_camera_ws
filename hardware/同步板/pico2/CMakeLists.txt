@@ -1,0 +1,41 @@
+cmake_minimum_required(VERSION 3.18)
+set(PICO_BOARD pico2 CACHE STRING "Target board")
+if(NOT PICO_BOARD STREQUAL "pico2")
+    message(FATAL_ERROR "The sync board requires a Pico 2")
+endif()
+set(SYNC_CAM_HZ "20" CACHE STRING "J2.2 camera trigger rate in Hz")
+set_property(CACHE SYNC_CAM_HZ PROPERTY STRINGS 10 20)
+if(NOT SYNC_CAM_HZ MATCHES "^(10|20)$")
+    message(FATAL_ERROR "SYNC_CAM_HZ must be 10 or 20")
+endif()
+if(NOT PICO_SDK_PATH)
+    set(PICO_SDK_PATH "$ENV{PICO_SDK_PATH}")
+endif()
+if(NOT EXISTS "${PICO_SDK_PATH}/external/pico_sdk_import.cmake")
+    message(FATAL_ERROR "Set PICO_SDK_PATH to the root of the Raspberry Pi Pico SDK")
+endif()
+include("${PICO_SDK_PATH}/external/pico_sdk_import.cmake")
+
+project(sync_board VERSION 1.4.0 LANGUAGES C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+pico_sdk_init()
+if(NOT TARGET tinyusb_device)
+    message(FATAL_ERROR "Initialize the Pico SDK lib/tinyusb submodule for USB CDC")
+endif()
+
+add_executable(sync_board src/main.c src/sync_core.c)
+pico_generate_pio_header(sync_board "${CMAKE_CURRENT_LIST_DIR}/src/pulse.pio")
+target_link_libraries(sync_board PRIVATE pico_stdlib hardware_adc hardware_pio hardware_uart hardware_watchdog)
+target_compile_definitions(sync_board PRIVATE
+    SYNC_CAM_HZ=${SYNC_CAM_HZ}
+    PICO_STDIO_USB_STDOUT_TIMEOUT_US=2000
+    PICO_ENABLE_USB_RESET_VIA_BAUD_RATE=0
+    CFG_TUD_CDC_TX_BUFSIZE=512)
+set_source_files_properties(src/main.c src/sync_core.c PROPERTIES
+    COMPILE_OPTIONS "-Wall;-Wextra;-Werror;-Wformat=2")
+pico_enable_stdio_uart(sync_board 0)
+pico_enable_stdio_usb(sync_board 1)
+pico_set_program_name(sync_board "MID-360 + Gemini 335L ${SYNC_CAM_HZ} Hz")
+pico_set_program_version(sync_board "${PROJECT_VERSION}")
+pico_add_extra_outputs(sync_board)
