@@ -26,6 +26,20 @@
 
 [版本 1（STL）](./hardware/手持支架版本1.STL) · [P6 手持支架（STEP）](./hardware/P6手持支架/) · [同步板原理图与固件](./hardware/同步板/README_CN.md) · [更多硬件资料](./hardware/README.md)
 
+### MID-360 + Gemini 335L 硬同步｜FAST-LIVO2 实测效果
+
+**B 站视频**（待发布）
+
+<!-- 填入完整的 B 站视频链接，用下一行替换上方的视频占位文字。
+[在 B 站观看 FAST-LIVO2 实测视频](BILIBILI_URL)
+-->
+
+**建图效果截图**（待补充）
+
+<!-- 两份 README 共用一张截图。上传后，用下一行替换上方的截图占位文字。
+![MID-360 与 Gemini 335L 硬同步下的 FAST-LIVO2 建图效果](./hardware/images/mid360-gemini335l-fast-livo2.png)
+-->
+
 ### MID-360 与 Gemini 335L 外参
 
 [FAST-LIVO2 YAML](./hardware/calibration/mid360-gemini335l/current/mid360_to_gemini335l_rgb.yaml) · [外参 JSON](./hardware/calibration/mid360-gemini335l/current/extrinsics.json)

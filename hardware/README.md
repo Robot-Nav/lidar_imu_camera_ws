@@ -14,6 +14,20 @@
 
 版本 3 将 Livox MID-360、Orbbec Gemini 335L 和 [Pico 2 硬同步板](./同步板/README_CN.md) 固定在同一支架上。
 
+### MID-360 + Gemini 335L 硬同步｜FAST-LIVO2 实测效果
+
+**B 站视频**（待发布）
+
+<!-- 填入完整的 B 站视频链接，用下一行替换上方的视频占位文字。
+[在 B 站观看 FAST-LIVO2 实测视频](BILIBILI_URL)
+-->
+
+**建图效果截图**（待补充）
+
+<!-- 两份 README 共用一张截图。上传后，用下一行替换上方的截图占位文字。
+![MID-360 与 Gemini 335L 硬同步下的 FAST-LIVO2 建图效果](./images/mid360-gemini335l-fast-livo2.png)
+-->
+
 ## 3D 打印件
 
 <img width="400" alt="629522958-44064b1e-27bb-43ea-94eb-430dd4f8e14e_compressed" src="https://github.com/user-attachments/assets/11599551-8a58-4386-82f5-277cf04f73ce" />
