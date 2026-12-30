@@ -32,7 +32,8 @@ lidar:
 
                                    #  When msg_source is 3, the following parameters will be used
       config_from_file: true                # 用官方出厂角度表(ros_rslidar angle.csv), DIFOP 1165偏移在此雷达为0
-      angle_path: /home/zjs/lidar_imu_camera_ws/src/drivers/rslidar_sdk/config/rs16_angles_official.csv
+      # ROS 1 默认从 ~/.ros 启动。若启动目录或工作区位置不同，请改用角度表的绝对路径。
+      angle_path: ../lidar_imu_camera_ws/src/drivers/rslidar_sdk/config/rs16_angles_official.csv
       pcap_repeat: true            #  true: The pcap bag will repeat play   
       pcap_rate: 1.0               #  Rate to read the pcap file
       pcap_path: /home/robosense/lidar.pcap #The path of pcap file

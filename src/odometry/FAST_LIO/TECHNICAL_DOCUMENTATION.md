@@ -1,12 +1,12 @@
 # FAST-LIO 激光惯性里程计技术文档
 
-项目路径：`src/location/FAST_LIO`
+项目路径：`src/odometry/FAST_LIO`
 ROS 包名：`fast_lio`，可执行节点 `fastlio_mapping`（节点名 `laserMapping`）
 上游：HKU-MARS [FAST_LIO](https://github.com/hku-mars/FAST_LIO)（FAST-LIO 2.0），论文见 `doc/Fast_LIO_2.pdf` 与 arXiv:2010.08196
 
 ## 1. 项目含义与定位
 
-FAST-LIO 是一套紧耦合的激光雷达-惯性里程计（LiDAR-Inertial Odometry, LIO），在本工作区 `src/location/` 中承担**定位与建图前端**的角色：输入原始 LiDAR 点云和 IMU 数据，实时输出高频（可达 100 Hz 以上）的机体位姿、里程计和配准后的全局点云地图，供下游感知（如 `src/perception/SDOT`）与规划模块使用。
+FAST-LIO 是一套紧耦合的激光雷达-惯性里程计（LiDAR-Inertial Odometry, LIO），在本工作区 `src/odometry/` 中承担**定位与建图前端**的角色：输入原始 LiDAR 点云和 IMU 数据，实时输出高频（可达 100 Hz 以上）的机体位姿、里程计和配准后的全局点云地图，供下游感知（如 `src/perception/SDOT`）与规划模块使用。
 
 相比传统 LOAM 系列，本版本（FAST-LIO 2）的核心特点：
 
@@ -260,10 +260,10 @@ $H$ 的装配采用 FAST-LIO 论文提出的动态共享方式（`dyn_share_data
 
 ```bash
 # 前置：已安装并 source livox_ros_driver（ws_livox 工作区）
-cd /home/zjs/JZJ_local/src/location/FAST_LIO
+cd ~/lidar_imu_camera_ws/src/odometry/FAST_LIO
 git submodule update --init        # 拉取 include/ikd-Tree，当前目录为空，必须执行
 
-cd /home/zjs/JZJ_local
+cd ~/lidar_imu_camera_ws
 catkin_make
 source devel/setup.bash
 ```
@@ -306,7 +306,7 @@ pcl_viewer PCD/scans.pcd    # 按 1~5 切换着色方式
 
 ```bash
 rostopic echo /Odometry
-rosrun rviz rviz -d src/location/FAST_LIO/rviz_cfg/loam_livox.rviz
+rosrun rviz rviz -d src/odometry/FAST_LIO/rviz_cfg/loam_livox.rviz
 ```
 
 `Log/pos_log.txt` 记录每帧状态（姿态、位置、速度、零偏、重力），`Log/plot.py` 可画耗时曲线。

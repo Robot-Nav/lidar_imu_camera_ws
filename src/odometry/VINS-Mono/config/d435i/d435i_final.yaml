@@ -8,7 +8,9 @@
 #common parameters
 imu_topic: "/camera/imu"
 image_topic: "/camera/color/image_raw"
-output_path: "/home/zjs/lidar_imu_camera_ws/results/d435i/vins"
+# 默认由 roslaunch 在 ~/.ros 下启动，工作区为 ~/lidar_imu_camera_ws。
+# 若更改启动目录或工作区位置，请为 output_path 和 pose_graph_save_path 填写实际绝对路径。
+output_path: "../lidar_imu_camera_ws/results/d435i/vins"
 
 #camera calibration
 model_type: PINHOLE
@@ -71,7 +73,7 @@ g_norm: 9.805
 loop_closure: 0
 load_previous_pose_graph: 0
 fast_relocalization: 0
-pose_graph_save_path: "/home/zjs/lidar_imu_camera_ws/results/d435i/vins/pose_graph/"
+pose_graph_save_path: "../lidar_imu_camera_ws/results/d435i/vins/pose_graph/"
 
 #unsynchronization parameters
 estimate_td: 0

@@ -60,7 +60,7 @@
 
 # Input
   lidar_topic: "/rslidar_points"
-  bag_path: "/home/zjs/lidar_imu_camera_ws/bags/rs16_d435i/scene1.bag"
+  bag_path: "$(find fast_calib)/../../../bags/rs16_d435i/scene1.bag"
   image_path: "$(find fast_calib)/calib_data/scene1.jpg"
 
 # Output

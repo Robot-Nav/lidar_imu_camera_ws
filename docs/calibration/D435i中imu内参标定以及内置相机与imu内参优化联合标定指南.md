@@ -277,7 +277,7 @@ python3 -c "import pyrealsense2 as rs; print(rs.__file__)"
 应指向：
 
 ```text
-/home/zjs/lidar_imu_camera_ws/third_party/librealsense/build/Release/pyrealsense2.cpython-38-x86_64-linux-gnu.so
+~/lidar_imu_camera_ws/third_party/librealsense/build/Release/pyrealsense2.cpython-38-x86_64-linux-gnu.so
 ```
 
 永久写入：
@@ -850,7 +850,7 @@ rospack find vins_estimator
 nano ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/config/d435i_vins.yaml
 ```
 
-模板：
+下面的模板按 ROS 1 默认启动目录 `~/.ros` 和工作区 `~/lidar_imu_camera_ws` 编写。若修改了 `ROS_HOME` 或工作区位置，请将 `output_path` 和 `pose_graph_save_path` 改为实际绝对路径。VINS 直接读取这两个字段，不会展开 `~` 或 `$HOME`。
 
 ```yaml
 %YAML:1.0
@@ -861,7 +861,7 @@ nano ~/lidar_imu_camera_ws/src/calibration/d435i_vins_calib/config/d435i_vins.ya
 imu_topic: "/camera/imu"
 image_topic: "/camera/color/image_raw"
 
-output_path: "/home/zjs/lidar_imu_camera_ws/results/d435i/vins/run1"
+output_path: "../lidar_imu_camera_ws/results/d435i/vins/run1"
 
 #===============================
 # Camera model
@@ -946,7 +946,7 @@ loop_closure: 0
 load_previous_pose_graph: 0
 fast_relocalization: 0
 
-pose_graph_save_path: "/home/zjs/lidar_imu_camera_ws/results/d435i/vins/pose_graph"
+pose_graph_save_path: "../lidar_imu_camera_ws/results/d435i/vins/pose_graph/"
 
 #===============================
 # Time offset
@@ -1293,19 +1293,19 @@ t_imu = t_image + td
 Run 1：
 
 ```yaml
-output_path: "/home/zjs/lidar_imu_camera_ws/results/d435i/vins/run1"
+output_path: "../lidar_imu_camera_ws/results/d435i/vins/run1"
 ```
 
 Run 2：
 
 ```yaml
-output_path: "/home/zjs/lidar_imu_camera_ws/results/d435i/vins/run2"
+output_path: "../lidar_imu_camera_ws/results/d435i/vins/run2"
 ```
 
 Run 3：
 
 ```yaml
-output_path: "/home/zjs/lidar_imu_camera_ws/results/d435i/vins/run3"
+output_path: "../lidar_imu_camera_ws/results/d435i/vins/run3"
 ```
 
 工程参考，不是官方硬性指标：

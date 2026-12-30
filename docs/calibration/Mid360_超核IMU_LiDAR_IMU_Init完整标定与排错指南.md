@@ -428,9 +428,9 @@ rospack find lidar_imu_init
 正常输出类似：
 
 ```text
-/home/zjs/lidar_imu_ws/src/drivers/livox_ros_driver2
-/home/zjs/lidar_imu_ws/src/drivers/hipnuc_imu
-/home/zjs/lidar_imu_ws/src/calibration/LiDAR_IMU_Init
+~/lidar_imu_ws/src/drivers/livox_ros_driver2
+~/lidar_imu_ws/src/drivers/hipnuc_imu
+~/lidar_imu_ws/src/calibration/LiDAR_IMU_Init
 ```
 
 ---
@@ -460,7 +460,7 @@ chmod +x ~/lidar_imu_ws/setup_env.sh
 source ~/lidar_imu_ws/setup_env.sh
 ```
 
-暂时不要把它写入 `~/.bashrc`，避免与 `~/JZJ_local` 工作空间互相覆盖。
+暂时不要把它写入 `~/.bashrc`，避免与其他 ROS 工作空间互相覆盖。
 
 ---
 
@@ -922,9 +922,10 @@ sed -i $'s/\t/  /g' \
 
 ```bash
 python3 - <<'PY'
+from pathlib import Path
 import yaml
 
-path = "/home/zjs/lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml"
+path = Path.home() / "lidar_imu_ws/src/calibration/LiDAR_IMU_Init/config/mid360.yaml"
 
 with open(path, "r", encoding="utf-8") as f:
     data = yaml.safe_load(f)
@@ -1160,7 +1161,7 @@ python3 -u - <<'PY'
 import os
 import rosbag
 
-bag_path = "/home/zjs/lidar_imu_ws/bags/mid360_hipnuc_calib.bag"
+bag_path = os.path.expanduser("~/lidar_imu_ws/bags/mid360_hipnuc_calib.bag")
 topics = ["/livox/lidar", "/imu/data"]
 
 stats = {
