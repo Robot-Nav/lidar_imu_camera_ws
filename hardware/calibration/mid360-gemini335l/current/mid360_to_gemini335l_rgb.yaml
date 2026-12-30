@@ -1,0 +1,10 @@
+# Livox MID-360 -> Orbbec Gemini 335L RGB optical frame
+# p_rgb = Rcl * p_lidar + Pcl (column vectors, metres).
+# Rcl is stored in row-major order. Pcl is the LiDAR origin in the RGB frame.
+# RGB optical axes point right (+X), down (+Y) and forward (+Z).
+# FAST-Calib2, 2026-12-21. Recalibrate after changing the sensor positions.
+extrin_calib:
+  Rcl: [-0.004239, -0.999849,  0.016837,
+         0.458725, -0.016906, -0.888418,
+         0.888568,  0.003957,  0.458727]
+  Pcl: [ 0.022976, -0.087877, -0.044613]

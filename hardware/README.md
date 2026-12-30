@@ -1,7 +1,8 @@
 # 传感器支架与视场角
 
 - [手持支架版本 1（STL）](./手持支架版本1.STL)
-- [手持支架版本 2（SolidWorks）](./手持支架版本2.SLDPRT)
+- [P6 手持支架（STEP）](./P6手持支架/)
+- MID-360 到 Gemini 335L RGB 光学坐标系的外参（[FAST-LIVO2 YAML](./calibration/mid360-gemini335l/current/mid360_to_gemini335l_rgb.yaml) · [JSON](./calibration/mid360-gemini335l/current/extrinsics.json)）
 - 下载 [Livox MID360 扫描视场角可视化](./mid360_3d_interactive.html)，在浏览器中打开 HTML 文件。
 
 ## 手持支架

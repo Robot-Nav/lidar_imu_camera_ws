@@ -19,11 +19,17 @@
 
 ## 手持支架
 
-| [手持支架版本 1（STL）](./hardware/手持支架版本1.STL) | [手持支架版本 2（SolidWorks）](./hardware/手持支架版本2.SLDPRT) |
+| [手持支架版本 1（STL）](./hardware/手持支架版本1.STL) | 手持支架版本 2（实物） |
 | :---: | :---: |
 | <img src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" alt="手持支架版本 1 实物" width="300" /> | <img src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" alt="手持支架版本 2 实物（带侧置电池托架）" width="300" /> |
 
-[更多硬件资料和 MID360 视场角可视化](./hardware/README.md)。
+[P6 手持支架 STEP 模型](./hardware/P6手持支架/) · [更多硬件资料和 MID360 视场角可视化](./hardware/README.md)
+
+### MID-360 与 Gemini 335L 外参
+
+[FAST-LIVO2 YAML](./hardware/calibration/mid360-gemini335l/current/mid360_to_gemini335l_rgb.yaml) · [外参 JSON](./hardware/calibration/mid360-gemini335l/current/extrinsics.json)
+
+这组外参将 MID-360 雷达坐标系中的点变换到 Gemini 335L 的 RGB 光学坐标系。对列向量使用 `p_rgb = Rcl * p_lidar + Pcl`，平移单位为米。YAML 中的 `Rcl` 按行展开，JSON 中的四元数按 `[qx, qy, qz, qw]` 排列。传感器安装位置或角度改变后，请重新标定。
 
 ### MID360 与 D435i 配套打印支架外参
 

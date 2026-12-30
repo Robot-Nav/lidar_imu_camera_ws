@@ -1,0 +1,15 @@
+{
+  "source_frame": "MID360 LiDAR",
+  "target_frame": "Gemini 335L RGB optical",
+  "translation_m": [
+    0.022976,
+    -0.087877,
+    -0.044613
+  ],
+  "quaternion_xyzw": [
+    0.37213541270829015,
+    -0.3635266375805219,
+    0.6082500111837456,
+    0.5994960736091636
+  ]
+}
