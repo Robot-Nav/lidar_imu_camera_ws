@@ -7,9 +7,10 @@
 
 ## 手持支架
 
-| [手持支架版本 1（STL）](./手持支架版本1.STL) | 手持支架版本 2（实物） | [手持支架版本 3（Gemini 335L）](./images/手持支架版本3-Gemini335L.png) |
+| 手持支架版本 1 | 手持支架版本 2 | 手持支架版本 3 |
 | :---: | :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" alt="手持支架版本 1 实物" width="300" /> | <img src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" alt="手持支架版本 2 实物（带侧置电池托架）" width="300" /> | <img src="./images/手持支架版本3-Gemini335L.png" alt="手持支架版本 3，搭载 Livox MID-360 和 Orbbec Gemini 335L" width="300" /> |
+| ![第一版手持支架，雷达和相机共用一个握柄](./images/handheld-v1.png) | ![第二版手持支架，配侧置电池托架和圆形底座](./images/handheld-v2.png) | ![第三版手持支架，搭载 Livox MID-360、Orbbec Gemini 335L 和 Pico 2 硬同步板](./images/handheld-v3.png) |
+| 基础款 | 侧置电池托架 | Gemini 335L · Pico 2 硬同步 |
 
 版本 3 将 Livox MID-360、Orbbec Gemini 335L 和 [Pico 2 硬同步板](./同步板/README_CN.md) 固定在同一支架上。
 
