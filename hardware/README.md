@@ -7,7 +7,11 @@
 
 ## 手持支架
 
-<img width="400" height="500" alt="736505692-3b643508-f990-454a-8829-0c42c880408f" src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" /><img width="400" height="500" alt="cfcfa1d999ef9397bf06ffa23b14fcfb" src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" />
+| [手持支架版本 1（STL）](./手持支架版本1.STL) | 手持支架版本 2（实物） | [手持支架版本 3（Gemini 335L）](./images/手持支架版本3-Gemini335L.png) |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" alt="手持支架版本 1 实物" width="300" /> | <img src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" alt="手持支架版本 2 实物（带侧置电池托架）" width="300" /> | <img src="./images/手持支架版本3-Gemini335L.png" alt="手持支架版本 3，搭载 Livox MID-360 和 Orbbec Gemini 335L" width="300" /> |
+
+版本 3 将 Livox MID-360、Orbbec Gemini 335L 和 [Pico 2 硬同步板](./同步板/README_CN.md) 固定在同一支架上。
 
 ## 3D 打印件
 

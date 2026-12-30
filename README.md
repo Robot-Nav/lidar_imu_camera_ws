@@ -19,9 +19,9 @@
 
 ## 手持支架
 
-| [手持支架版本 1（STL）](./hardware/手持支架版本1.STL) | 手持支架版本 2（实物） |
-| :---: | :---: |
-| <img src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" alt="手持支架版本 1 实物" width="300" /> | <img src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" alt="手持支架版本 2 实物（带侧置电池托架）" width="300" /> |
+| [手持支架版本 1（STL）](./hardware/手持支架版本1.STL) | 手持支架版本 2（实物） | [手持支架版本 3（Gemini 335L）](./hardware/images/手持支架版本3-Gemini335L.png) |
+| :---: | :---: | :---: |
+| <img src="https://github.com/user-attachments/assets/b5a051a0-deac-4517-bc76-63c729bf9dd7" alt="手持支架版本 1 实物" width="300" /> | <img src="https://github.com/user-attachments/assets/1418852f-f7c5-4b48-b94e-184f7caa708d" alt="手持支架版本 2 实物（带侧置电池托架）" width="300" /> | <img src="./hardware/images/手持支架版本3-Gemini335L.png" alt="手持支架版本 3，搭载 Livox MID-360 和 Orbbec Gemini 335L" width="300" /> |
 
 [P6 手持支架 STEP 模型](./hardware/P6手持支架/) · [更多硬件资料和 MID360 视场角可视化](./hardware/README.md)
 
