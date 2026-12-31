@@ -28,17 +28,11 @@
 
 ### MID-360 + Gemini 335L 硬同步｜FAST-LIVO2 实测效果
 
-**B 站视频**（待发布）
+[**在 B 站观看完整视频（1 分 08 秒）**](https://www.bilibili.com/video/BV1GA2xzFEWX/) · [查看高清截图](./hardware/images/mid360-gemini335l-fast-livo2.jpg)
 
-<!-- 填入完整的 B 站视频链接，用下一行替换上方的视频占位文字。
-[在 B 站观看 FAST-LIVO2 实测视频](BILIBILI_URL)
--->
+[![MID-360 与 Gemini 335L 硬同步走廊建图，左侧为 FAST-LIVO2 算法输出，右侧为稠密重建](./hardware/images/mid360-gemini335l-fast-livo2.jpg)](https://www.bilibili.com/video/BV1GA2xzFEWX/)
 
-**建图效果截图**（待补充）
-
-<!-- 两份 README 共用一张截图。上传后，用下一行替换上方的截图占位文字。
-![MID-360 与 Gemini 335L 硬同步下的 FAST-LIVO2 建图效果](./hardware/images/mid360-gemini335l-fast-livo2.png)
--->
+两幅图取自同一次走廊采集。左侧是 FAST-LIVO2 直接输出的彩色点云，右侧是后处理得到的稠密点云。
 
 ### MID-360 与 Gemini 335L 外参
 
